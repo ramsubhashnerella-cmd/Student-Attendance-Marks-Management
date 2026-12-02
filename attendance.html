@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Attendance · CampusTrack{% endblock %}
+{% block heading %}Attendance{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Record daily attendance by student, subject and date.</p></div>
+<div class="panel"><div class="panel-head"><div><h3>Mark attendance</h3><p>Saving an existing date and subject updates the record.</p></div></div>
+{% if students %}<form method="post" class="form-grid">
+<label>Student<select name="student_id" required><option value="">Select student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.roll_no }} — {{ s.name }}</option>{% endfor %}</select></label>
+<label>Subject<input name="subject" placeholder="e.g. Mathematics" required></label>
+<label>Date<input type="date" name="attendance_date" value="{{ today }}" required></label>
+<label>Status<select name="status" required><option value="Present">Present</option><option value="Absent">Absent</option></select></label>
+<div class="form-action"><button class="btn">Save attendance</button></div></form>{% else %}<div class="empty">Add students before recording attendance.</div>{% endif %}</div>
+<div class="panel"><div class="panel-head"><div><h3>Attendance records</h3><p>Most recent 100 entries</p></div></div>
+{% if records %}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Roll number</th><th>Student</th><th>Subject</th><th>Status</th></tr></thead><tbody>{% for r in records %}<tr><td>{{ r.attendance_date }}</td><td>{{ r.roll_no }}</td><td class="strong">{{ r.name }}</td><td>{{ r.subject }}</td><td><span class="pill {{ r.status|lower }}">{{ r.status }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No attendance records yet.</div>{% endif %}</div>
+{% endblock %}

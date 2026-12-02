@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusTrack{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">Campus<span>Track</span></a>
+    <p class="side-label">MENU</p>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">▦ &nbsp; Dashboard</a>
+      <a href="{{ url_for('students') }}">♙ &nbsp; Students</a>
+      <a href="{{ url_for('attendance') }}">✓ &nbsp; Attendance</a>
+      <a href="{{ url_for('marks') }}">▤ &nbsp; Marks</a>
+      <a href="{{ url_for('reports') }}">▥ &nbsp; Reports</a>
+    </nav>
+    <div class="sidebar-foot">Student Management<br><small>Academic workspace</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">ACADEMIC MANAGEMENT</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="avatar">CT</div></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>CampusTrack · Student Attendance & Marks Management</footer>
+  </main>
+</body>
+</html>

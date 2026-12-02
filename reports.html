@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Reports · CampusTrack{% endblock %}
+{% block heading %}Student reports{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Attendance summary and academic performance for each student.</p></div>
+<div class="panel"><div class="panel-head"><div><h3>Performance overview</h3><p>Calculated from the attendance and marks records entered so far.</p></div></div>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Student</th><th>Classes recorded</th><th>Present</th><th>Attendance</th><th>Average marks</th></tr></thead><tbody>
+{% for s in students %}{% set rate = (s.present_classes * 100 / s.total_classes) if s.total_classes else 0 %}
+<tr><td>{{ s.roll_no }}</td><td class="strong">{{ s.name }}</td><td>{{ s.total_classes }}</td><td>{{ s.present_classes }}</td><td><span class="pill {{ 'present' if rate >= 75 else 'absent' if s.total_classes else 'neutral' }}">{{ "%.1f"|format(rate) }}%</span></td><td>{{ (s.average_marks|string + '%') if s.average_marks is not none else '—' }}</td></tr>
+{% endfor %}</tbody></table></div>{% else %}<div class="empty">Add students to generate reports.</div>{% endif %}</div>
+{% endblock %}

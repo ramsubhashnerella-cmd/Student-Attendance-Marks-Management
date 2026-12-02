@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Students · CampusTrack{% endblock %}
+{% block heading %}Students{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Add and manage student information.</p></div>
+<div class="panel"><div class="panel-head"><div><h3>Add a student</h3><p>Roll number and name are required.</p></div></div>
+<form method="post" class="form-grid">
+  <label>Roll number<input name="roll_no" placeholder="e.g. 23CS001" required></label>
+  <label>Student name<input name="name" placeholder="Full name" required></label>
+  <label>Email<input type="email" name="email" placeholder="student@example.com"></label>
+  <label>Department<input name="department" placeholder="e.g. CSE"></label>
+  <label>Year<input type="number" name="year" min="1" max="6" placeholder="e.g. 2"></label>
+  <div class="form-action"><button class="btn" type="submit">＋ Add student</button></div>
+</form></div>
+<div class="panel"><div class="panel-head"><div><h3>Student directory</h3><p>{{ students|length }} student(s) registered</p></div></div>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Name</th><th>Email</th><th>Department</th><th>Year</th><th>Action</th></tr></thead><tbody>{% for s in students %}<tr><td>{{ s.roll_no }}</td><td class="strong">{{ s.name }}</td><td>{{ s.email or '—' }}</td><td>{{ s.department or '—' }}</td><td>{{ s.year or '—' }}</td><td><form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student and all related records?')"><button class="btn-danger">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No students added yet.</div>{% endif %}
+</div>
+{% endblock %}

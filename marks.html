@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Marks · CampusTrack{% endblock %}
+{% block heading %}Marks management{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Enter and review student assessment marks.</p></div>
+<div class="panel"><div class="panel-head"><div><h3>Enter marks</h3><p>Use the same student, subject and exam to update an existing entry.</p></div></div>
+{% if students %}<form method="post" class="form-grid">
+<label>Student<select name="student_id" required><option value="">Select student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.roll_no }} — {{ s.name }}</option>{% endfor %}</select></label>
+<label>Subject<input name="subject" placeholder="e.g. Mathematics" required></label>
+<label>Exam<input name="exam" placeholder="e.g. Midterm" required></label>
+<label>Score<input type="number" name="score" min="0" step="0.01" placeholder="e.g. 85" required></label>
+<label>Maximum marks<input type="number" name="max_score" min="0.01" step="0.01" value="100" required></label>
+<div class="form-action"><button class="btn">Save marks</button></div></form>{% else %}<div class="empty">Add students before entering marks.</div>{% endif %}</div>
+<div class="panel"><div class="panel-head"><div><h3>Marks records</h3><p>Most recent 100 entries</p></div></div>
+{% if records %}<div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Student</th><th>Subject</th><th>Exam</th><th>Score</th><th>Percentage</th></tr></thead><tbody>{% for r in records %}<tr><td>{{ r.roll_no }}</td><td class="strong">{{ r.name }}</td><td>{{ r.subject }}</td><td>{{ r.exam }}</td><td>{{ r.score }} / {{ r.max_score }}</td><td><span class="pill neutral">{{ r.percentage }}%</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No marks entered yet.</div>{% endif %}</div>
+{% endblock %}
